@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Programador de Tareas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="addTask()">
+        <ion-icon name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-item>
+    <ion-label>Categoría</ion-label>
+    <ion-select [(ngModel)]="filterCategory">
+      <ion-select-option value="">Todas</ion-select-option>
+      <ion-select-option value="trabajo">Trabajo</ion-select-option>
+      <ion-select-option value="estudio">Estudio</ion-select-option>
+      <ion-select-option value="hogar">Hogar</ion-select-option>
+    </ion-select>
+
+    <ion-label>Prioridad</ion-label>
+    <ion-select [(ngModel)]="filterPriority">
+      <ion-select-option value="">Todas</ion-select-option>
+      <ion-select-option value="bajo">Bajo</ion-select-option>
+      <ion-select-option value="medio">Medio</ion-select-option>
+      <ion-select-option value="alto">Alto</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let task of filteredTasks">
+      <ion-item>
+        <ion-label>
+          <h2>{{ task.title }} <ion-badge color="warning">{{ task.priority }}</ion-badge></h2>
+          <p>{{ task.description }}</p>
+          <p><strong>Categoría:</strong> {{ task.category }}</p>
+          <p><strong>Estado:</strong> {{ task.status }}</p>
+        </ion-label>
+        <ion-checkbox slot="end" [checked]="task.status === 'completado'" (ionChange)="toggleStatus(task)"></ion-checkbox>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editTask(task)">Editar</ion-item-option>
+        <ion-item-option color="danger" (click)="deleteTask(task.id!)">Eliminar</ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+</ion-content>

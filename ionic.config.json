@@ -1,0 +1,7 @@
+{
+  "name": "tarea26",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
